@@ -82,7 +82,11 @@ Plans:
   3. All 10 ORB phases (`outside_trade_window`, `building_or`, `or_not_ready`, `or_width_invalid`, `watch_long_retest`, `watch_short_retest`, `no_breakout`, `retest_timeout`, `long_conditions_met_but_not_fired`, `short_conditions_met_but_not_fired`) are observable in `strategy_decisions` rows across a full session replay
   4. Every ORB evaluation persists to `strategy_decisions` with strategy name, phase, fired flag, decision payload, and correct foreign keys to `session_snapshot` and `market_bar`
   5. Acceptance tests B1–B2 pass
-**Plans**: TBD
+**Plans**: 3 plans
+Plans:
+- [ ] 05-01-PLAN.md - stage the legacy ORB source and define the ORB-only contract before implementation
+- [ ] 05-02-PLAN.md - port the pure ORB evaluator with unit proofs for governed phase transitions
+- [ ] 05-03-PLAN.md - persist ORB decisions in the engine path and prove B1/B2 behavior in the running stack
 
 ### Phase 6: CRT Engine + Router
 **Goal**: CRT is correctly ported and the router wires ORB-primary/CRT-secondary parallel evaluation with correct gating — the first-alert timing invariant is explicitly guarded and the off-hours CRT activation bug cannot recur
