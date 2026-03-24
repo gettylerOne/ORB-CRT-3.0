@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Phase 1 context gathered
-last_updated: "2026-03-24T18:53:16.511Z"
+stopped_at: Completed 01-infrastructure-scaffold-01-01-PLAN.md
+last_updated: "2026-03-24T19:15:28.691Z"
 last_activity: 2026-03-24 — Roadmap created, ready to begin Phase 1 planning
 progress:
   total_phases: 8
   completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
+  total_plans: 2
+  completed_plans: 1
   percent: 0
 ---
 
@@ -50,6 +50,7 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: -
 
 *Updated after each plan completion*
+| Phase 01-infrastructure-scaffold P01 | 3 | 2 tasks | 28 files |
 
 ## Accumulated Context
 
@@ -62,6 +63,9 @@ Recent decisions affecting current work:
 - ORB engine via ported orb_bot.py — operator will supply source; avoids reimplementation risk
 - PostgreSQL replaces JSONL audit — structured queries, delivery lifecycle, replayable audit
 - Shadow-run gate before cutover — no behavioral regression allowed; parity must be demonstrated
+- [Phase 01-infrastructure-scaffold]: Worker /ready returns 200 unconditionally in Phase 1 — no DB check until Phase 7 wires worker to DB-backed work
+- [Phase 01-infrastructure-scaffold]: Alembic uses DATABASE_URL_SYNC (psycopg2 sync) separate from DATABASE_URL (asyncpg async) — Alembic requires sync connections
+- [Phase 01-infrastructure-scaffold]: No version: key in docker-compose.yml — deprecated in Compose spec
 
 ### Pending Todos
 
@@ -75,6 +79,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-24T18:53:16.508Z
-Stopped at: Phase 1 context gathered
-Resume file: .planning/phases/01-infrastructure-scaffold/01-CONTEXT.md
+Last session: 2026-03-24T19:15:28.688Z
+Stopped at: Completed 01-infrastructure-scaffold-01-01-PLAN.md
+Resume file: None

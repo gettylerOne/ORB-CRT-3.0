@@ -7,11 +7,11 @@
 
 ### Infrastructure
 
-- [ ] **INFRA-01**: System runs as 5-service Docker Compose stack (ingestor, engine, alerter, worker, postgres) with healthchecks and `depends_on: condition: service_healthy` ordering
+- [x] **INFRA-01**: System runs as 5-service Docker Compose stack (ingestor, engine, alerter, worker, postgres) with healthchecks and `depends_on: condition: service_healthy` ordering
 - [ ] **INFRA-02**: PostgreSQL database with Alembic migrations run as an init-container — full schema from day one, no startup-embedded migrations
-- [ ] **INFRA-03**: All configuration loaded from `.env` files with no hardcoded secrets; pydantic-settings validation at startup; explicit env separation (dev / test / shadow / live)
-- [ ] **INFRA-04**: Liveness and readiness health endpoints on all services (`/health` liveness, `/ready` readiness with DB check)
-- [ ] **INFRA-05**: Dockerfile includes `tzdata` package; `TZ=America/Chicago` set via Docker Compose environment — timezone must be correct or all session logic fails silently
+- [x] **INFRA-03**: All configuration loaded from `.env` files with no hardcoded secrets; pydantic-settings validation at startup; explicit env separation (dev / test / shadow / live)
+- [x] **INFRA-04**: Liveness and readiness health endpoints on all services (`/health` liveness, `/ready` readiness with DB check)
+- [x] **INFRA-05**: Dockerfile includes `tzdata` package; `TZ=America/Chicago` set via Docker Compose environment — timezone must be correct or all session logic fails silently
 
 ### Ingestion
 
@@ -119,11 +119,11 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| INFRA-01 | Phase 1 | Pending |
+| INFRA-01 | Phase 1 | Complete |
 | INFRA-02 | Phase 2 | Pending |
-| INFRA-03 | Phase 1 | Pending |
-| INFRA-04 | Phase 1 | Pending |
-| INFRA-05 | Phase 1 | Pending |
+| INFRA-03 | Phase 1 | Complete |
+| INFRA-04 | Phase 1 | Complete |
+| INFRA-05 | Phase 1 | Complete |
 | INGEST-01 | Phase 3 | Pending |
 | INGEST-02 | Phase 3 | Pending |
 | INGEST-03 | Phase 3 | Pending |
