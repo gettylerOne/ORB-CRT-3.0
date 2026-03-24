@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-infrastructure-scaffold-01-01-PLAN.md
-last_updated: "2026-03-24T19:15:28.691Z"
-last_activity: 2026-03-24 — Roadmap created, ready to begin Phase 1 planning
+stopped_at: Phase 8 context gathered
+last_updated: "2026-03-24T23:45:31.456Z"
+last_activity: 2026-03-24 - Phase 7 alerter + worker + delivery lifecycle executed and verified
 progress:
   total_phases: 8
-  completed_phases: 0
-  total_plans: 2
-  completed_plans: 1
-  percent: 0
+  completed_phases: 4
+  total_plans: 18
+  completed_plans: 13
+  percent: 88
 ---
 
 # Project State
@@ -21,21 +21,21 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-24)
 
 **Core value:** Governed strategy evaluation with zero behavioral drift: the right alert fires at the right moment with a complete reconstructable audit trail, and the wrong alerts are provably suppressed.
-**Current focus:** Phase 1 — Infrastructure Scaffold
+**Current focus:** Phase 8 - Shadow Run
 
 ## Current Position
 
-Phase: 1 of 8 (Infrastructure Scaffold)
-Plan: 0 of TBD in current phase
+Phase: 8 of 8 (Shadow Run)
+Plan: 0 of 0 in current phase
 Status: Ready to plan
-Last activity: 2026-03-24 — Roadmap created, ready to begin Phase 1 planning
+Last activity: 2026-03-24 - Phase 7 alerter + worker + delivery lifecycle executed and verified
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [########--] 88%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
+- Total plans completed: 16
 - Average duration: -
 - Total execution time: 0 hours
 
@@ -43,14 +43,37 @@ Progress: [░░░░░░░░░░] 0%
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 01-infrastructure-scaffold | 2 | - | - |
+| 02-data-layer | 1 | - | - |
+| 03-ingestion-service | 2 | - | - |
+| 04-session-engine | 2 | - | - |
+| 05-orb-engine | 3 | - | - |
+| 06-crt-engine-router | 4 | - | - |
+| 07-alerter-worker-delivery-lifecycle | 4 | - | - |
 
 **Recent Trend:**
-- Last 5 plans: -
-- Trend: -
+- Last 5 plans: 06-04, 07-01, 07-02, 07-03, 07-04
+- Trend: delivery lifecycle is now persisted and smoke-proven without breaking ORB or CRT/router stack behavior
 
 *Updated after each plan completion*
-| Phase 01-infrastructure-scaffold P01 | 3 | 2 tasks | 28 files |
+| Phase 01-infrastructure-scaffold P01 | 3 min | 2 tasks | 28 files |
+| Phase 01-infrastructure-scaffold P02 | - | verification + tests | 4 files |
+| Phase 02-data-layer P01 | - | schema + migration + verification | 8 files |
+| Phase 03-ingestion-service P01 | - | contract + validation | 6 files |
+| Phase 03-ingestion-service P02 | - | persistence + handoff + verification | 13 files |
+| Phase 04-session-engine P01 | - | session clock + boundary verification | 3 files |
+| Phase 04-session-engine P02 | - | snapshot persistence + stack verification | 4 files |
+| Phase 05-orb-engine P01 | - | source gate + ORB config + contract | 3 files |
+| Phase 05-orb-engine P02 | - | pure ORB evaluator + replay parity | 2 files |
+| Phase 05-orb-engine P03 | - | strategy persistence + ingest wiring + smoke replay | 6 files |
+| Phase 06-crt-engine-router P01 | - | authority lock + contracts + checker-verifier pass | 6 files |
+| Phase 06-crt-engine-router P02 | - | pure CRT port + replay parity | 2 files |
+| Phase 06-crt-engine-router P03 | - | router + persistence + ingest wiring | 10 files |
+| Phase 06-crt-engine-router P04 | - | CRT/router smoke proof + ORB smoke adaptation | 2 files |
+| Phase 07-alerter-worker-delivery-lifecycle P01 | - | delivery contract + dedupe + FK audit link | 7 files |
+| Phase 07-alerter-worker-delivery-lifecycle P02 | - | alerter endpoint + Telegram formatting + attempt persistence | 6 files |
+| Phase 07-alerter-worker-delivery-lifecycle P03 | - | engine forwarding + worker retry lifecycle | 9 files |
+| Phase 07-alerter-worker-delivery-lifecycle P04 | - | delivery lifecycle smoke proof + regression smoke rerun | 1 file |
 
 ## Accumulated Context
 
@@ -59,13 +82,11 @@ Progress: [░░░░░░░░░░] 0%
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
-- Parallel evaluation routing (both strategies during eligible_trade_window) — operator confirmed, matches current live behavior
-- ORB engine via ported orb_bot.py — operator will supply source; avoids reimplementation risk
-- PostgreSQL replaces JSONL audit — structured queries, delivery lifecycle, replayable audit
-- Shadow-run gate before cutover — no behavioral regression allowed; parity must be demonstrated
-- [Phase 01-infrastructure-scaffold]: Worker /ready returns 200 unconditionally in Phase 1 — no DB check until Phase 7 wires worker to DB-backed work
-- [Phase 01-infrastructure-scaffold]: Alembic uses DATABASE_URL_SYNC (psycopg2 sync) separate from DATABASE_URL (asyncpg async) — Alembic requires sync connections
-- [Phase 01-infrastructure-scaffold]: No version: key in docker-compose.yml — deprecated in Compose spec
+- ORB engine via ported orb_bot.py - operator will supply source; avoids reimplementation risk
+- PostgreSQL replaces JSONL audit - structured queries, delivery lifecycle, replayable audit
+- Shadow-run gate before cutover - no behavioral regression allowed; parity must be demonstrated
+- [Phase 07-alerter-worker-delivery-lifecycle]: Telegram stub mode is the default verification path so delivery and retry behavior can be proved offline while preserving Telegram delivery-only boundaries
+- [Phase 07-alerter-worker-delivery-lifecycle]: `alert_events.market_bar_id` is required so delivery attempts can be traced back to the originating bar without inference
 
 ### Pending Todos
 
@@ -73,12 +94,11 @@ None yet.
 
 ### Blockers/Concerns
 
-- Phase 6 (CRT Engine + Router): CRT state machine is the highest-risk component. Detailed review of `crt_live_detector.py` internal state transitions required before implementation begins. First-alert timing invariants need explicit test encoding.
-- Phase 8 (Shadow-Run): Shadow comparator query design (production vs. shadow table keying strategy) needs a concrete design decision before Phase 8 planning begins.
-- Phase 3 (Ingestion): TradingView webhook source validation mechanism (shared secret header vs. IP allowlist) should be confirmed before Phase 3 planning.
+- Phase 8 (Shadow-Run): comparator query design and parity reporting thresholds still need to be planned.
+- No Phase 7 `/gsd:verify-work` UAT artifact exists yet; execution is verified through summaries plus unit/smoke evidence.
 
 ## Session Continuity
 
-Last session: 2026-03-24T19:15:28.688Z
-Stopped at: Completed 01-infrastructure-scaffold-01-01-PLAN.md
-Resume file: None
+Last session: 2026-03-24T23:45:31.451Z
+Stopped at: Phase 8 context gathered
+Resume file: .planning/phases/08-shadow-run-acceptance-gate/08-CONTEXT.md
