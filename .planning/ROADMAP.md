@@ -33,7 +33,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. A service started without a valid `.env` file fails at startup with a validation error, not a silent runtime failure
   4. `date` output from inside any container shows `America/Chicago` time — timezone is demonstrably correct
   5. The Alembic init container wiring is in place and runs `alembic upgrade head` before any app service starts (schema content delivered in Phase 2)
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 01-01-PLAN.md — Docker Compose stack, all service skeletons, config validation, health endpoints, timezone wiring
+- [ ] 01-02-PLAN.md — Test suite (unit + smoke) and human verification of running stack
 
 ### Phase 2: Data Layer
 **Goal**: The complete PostgreSQL schema exists as versioned Alembic migrations — all tables, constraints, and indexes present from the first migration, not retrofitted
@@ -125,7 +128,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Infrastructure Scaffold | 0/TBD | Not started | - |
+| 1. Infrastructure Scaffold | 0/2 | Planning complete | - |
 | 2. Data Layer | 0/TBD | Not started | - |
 | 3. Ingestion Service | 0/TBD | Not started | - |
 | 4. Session Engine | 0/TBD | Not started | - |
