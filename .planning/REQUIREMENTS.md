@@ -115,45 +115,45 @@
 
 ## Traceability
 
-*Updated during roadmap creation.*
+*Updated 2026-03-24 after roadmap creation — phase numbers reflect final 8-phase roadmap.*
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | INFRA-01 | Phase 1 | Pending |
-| INFRA-02 | Phase 1 | Pending |
+| INFRA-02 | Phase 2 | Pending |
 | INFRA-03 | Phase 1 | Pending |
 | INFRA-04 | Phase 1 | Pending |
 | INFRA-05 | Phase 1 | Pending |
-| INGEST-01 | Phase 2 | Pending |
-| INGEST-02 | Phase 2 | Pending |
-| INGEST-03 | Phase 2 | Pending |
-| INGEST-04 | Phase 2 | Pending |
-| INGEST-05 | Phase 2 | Pending |
-| SESSION-01 | Phase 3 | Pending |
-| SESSION-02 | Phase 3 | Pending |
-| SESSION-03 | Phase 3 | Pending |
-| SESSION-04 | Phase 3 | Pending |
-| SESSION-05 | Phase 3 | Pending |
-| ORB-01 | Phase 4 | Pending |
-| ORB-02 | Phase 4 | Pending |
-| ORB-03 | Phase 4 | Pending |
-| ORB-04 | Phase 4 | Pending |
-| ORB-05 | Phase 4 | Pending |
-| ORB-06 | Phase 4 | Pending |
-| CRT-01 | Phase 5 | Pending |
-| CRT-02 | Phase 5 | Pending |
-| CRT-03 | Phase 5 | Pending |
-| CRT-04 | Phase 5 | Pending |
-| CRT-05 | Phase 5 | Pending |
-| CRT-06 | Phase 5 | Pending |
+| INGEST-01 | Phase 3 | Pending |
+| INGEST-02 | Phase 3 | Pending |
+| INGEST-03 | Phase 3 | Pending |
+| INGEST-04 | Phase 3 | Pending |
+| INGEST-05 | Phase 3 | Pending |
+| SESSION-01 | Phase 4 | Pending |
+| SESSION-02 | Phase 4 | Pending |
+| SESSION-03 | Phase 4 | Pending |
+| SESSION-04 | Phase 4 | Pending |
+| SESSION-05 | Phase 4 | Pending |
+| ORB-01 | Phase 5 | Pending |
+| ORB-02 | Phase 5 | Pending |
+| ORB-03 | Phase 5 | Pending |
+| ORB-04 | Phase 5 | Pending |
+| ORB-05 | Phase 5 | Pending |
+| ORB-06 | Phase 5 | Pending |
+| CRT-01 | Phase 6 | Pending |
+| CRT-02 | Phase 6 | Pending |
+| CRT-03 | Phase 6 | Pending |
+| CRT-04 | Phase 6 | Pending |
+| CRT-05 | Phase 6 | Pending |
+| CRT-06 | Phase 6 | Pending |
 | ROUTE-01 | Phase 6 | Pending |
 | ROUTE-02 | Phase 6 | Pending |
 | ROUTE-03 | Phase 6 | Pending |
 | ROUTE-04 | Phase 6 | Pending |
 | ROUTE-05 | Phase 6 | Pending |
 | ROUTE-06 | Phase 6 | Pending |
-| AUDIT-01 | Phase 3 | Pending |
-| AUDIT-02 | Phase 3 | Pending |
+| AUDIT-01 | Phase 4 | Pending |
+| AUDIT-02 | Phase 4 | Pending |
 | AUDIT-03 | Phase 6 | Pending |
 | AUDIT-04 | Phase 7 | Pending |
 | AUDIT-05 | Phase 7 | Pending |
@@ -173,6 +173,16 @@
 - Mapped to phases: 44
 - Unmapped: 0 ✓
 
+**Phase distribution:**
+- Phase 1 (Infrastructure Scaffold): INFRA-01, INFRA-03, INFRA-04, INFRA-05 — 4 requirements
+- Phase 2 (Data Layer): INFRA-02 — 1 requirement (schema content is the deliverable)
+- Phase 3 (Ingestion Service): INGEST-01 through INGEST-05 — 5 requirements
+- Phase 4 (Session Engine): SESSION-01 through SESSION-05, AUDIT-01, AUDIT-02 — 7 requirements
+- Phase 5 (ORB Engine): ORB-01 through ORB-06 — 6 requirements
+- Phase 6 (CRT Engine + Router): CRT-01 through CRT-06, ROUTE-01 through ROUTE-06, AUDIT-03 — 13 requirements
+- Phase 7 (Alerter + Worker): ALERT-01 through ALERT-06, AUDIT-04, AUDIT-05 — 8 requirements
+- Phase 8 (Shadow-Run + Acceptance Gate): SHADOW-01 through SHADOW-04 — 4 requirements
+
 ---
 *Requirements defined: 2026-03-24*
-*Last updated: 2026-03-24 after initial definition*
+*Last updated: 2026-03-24 after roadmap creation*

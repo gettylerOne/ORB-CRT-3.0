@@ -1,0 +1,135 @@
+# Roadmap: ORB-CRT Live Alert Bot 3.0
+
+## Overview
+
+A governed behavioral rebuild of a live trading alert system, ported from a single-file runtime into a containerized, PostgreSQL-backed, service-separated architecture. The build sequence follows strict dependency order: infrastructure must be correct before data, data before logic, session before ORB, ORB before CRT, routing before delivery, and delivery before shadow-run. Every phase delivers a verifiable capability and gates the next. The milestone target is shadow-run-ready — cutover only after acceptance tests A–F pass and shadow parity is confirmed at zero critical divergences.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Infrastructure Scaffold** - Docker Compose stack, service skeletons, healthchecks, timezone, env separation
+- [ ] **Phase 2: Data Layer** - Complete PostgreSQL schema and Alembic migrations from day one
+- [ ] **Phase 3: Ingestion Service** - TradingView webhook intake, bar validation, normalization, persistence
+- [ ] **Phase 4: Session Engine** - Chicago session clock ported, session governance wired, audit trail foundation
+- [ ] **Phase 5: ORB Engine** - ORB strategy ported from orb_bot.py, all phases correct, persisted
+- [ ] **Phase 6: CRT Engine + Router** - CRT ported, first-alert invariant guarded, parallel routing wired, persisted
+- [ ] **Phase 7: Alerter + Worker + Delivery Lifecycle** - Telegram delivery, idempotent dedup, retry, worker, full alert lifecycle
+- [ ] **Phase 8: Shadow-Run + Acceptance Gate** - Shadow stack, per-bar comparator, parity verdict, A–F acceptance suite
+
+## Phase Details
+
+### Phase 1: Infrastructure Scaffold
+**Goal**: The containerized runtime exists with correct startup ordering, timezone, environment separation, and health endpoints — every service is reachable and properly gated
+**Depends on**: Nothing (first phase)
+**Requirements**: INFRA-01, INFRA-03, INFRA-04, INFRA-05
+**Success Criteria** (what must be TRUE):
+  1. `docker-compose up` starts all 5 services (postgres, ingestor, engine, alerter, worker) with no startup race — postgres reports healthy before any app service starts
+  2. All app services expose `/health` (liveness) and `/ready` (readiness with DB check) endpoints returning 200
+  3. A service started without a valid `.env` file fails at startup with a validation error, not a silent runtime failure
+  4. `date` output from inside any container shows `America/Chicago` time — timezone is demonstrably correct
+  5. The Alembic init container wiring is in place and runs `alembic upgrade head` before any app service starts (schema content delivered in Phase 2)
+**Plans**: TBD
+
+### Phase 2: Data Layer
+**Goal**: The complete PostgreSQL schema exists as versioned Alembic migrations — all tables, constraints, and indexes present from the first migration, not retrofitted
+**Depends on**: Phase 1
+**Requirements**: INFRA-02
+**Success Criteria** (what must be TRUE):
+  1. `alembic upgrade head` on a fresh database creates all tables: `market_bars`, `session_snapshots`, `strategy_decisions`, `routing_outcomes`, `alert_events`, `alert_delivery_attempts`
+  2. `alert_events` has a DB UNIQUE constraint on `(setup_id, alert_type, strategy)` — dedup is structural, not application-side
+  3. All timestamp columns are `TIMESTAMPTZ`, not `TIMESTAMP` — timezone correctness is enforced at the schema level
+  4. `alembic downgrade` to base runs without error — migrations are reversible
+**Plans**: TBD
+
+### Phase 3: Ingestion Service
+**Goal**: The system accepts live bar data from TradingView, validates and normalizes it, and persists it — malformed payloads are rejected before reaching the engine
+**Depends on**: Phase 2
+**Requirements**: INGEST-01, INGEST-02, INGEST-03, INGEST-04, INGEST-05
+**Success Criteria** (what must be TRUE):
+  1. A valid bar POST to the ingestor returns 200, appears in `market_bars`, and is forwarded to the engine
+  2. A bar missing required fields (ts, open, high, low, close, vwap, major_news) returns 422 with a structured error — it does not reach the database
+  3. A duplicate bar (same content hash) is rejected with a logged duplicate rejection — it does not create a second `market_bars` row
+  4. The engine receives the normalized bar payload with the `raw_bar_id` from `market_bars` included for audit linkage
+**Plans**: TBD
+
+### Phase 4: Session Engine
+**Goal**: The Chicago session clock is correctly ported and governs all subsequent evaluation — every bar produces a correct session snapshot, and off-hours suppression is audited
+**Depends on**: Phase 3
+**Requirements**: SESSION-01, SESSION-02, SESSION-03, SESSION-04, SESSION-05, AUDIT-01, AUDIT-02
+**Success Criteria** (what must be TRUE):
+  1. A bar timestamped 08:30–08:44 CT produces a `session_snapshot` with OR window = true, trade window = false
+  2. A bar timestamped 08:45–10:29 CT produces a `session_snapshot` with OR window = false, trade window = true
+  3. A bar timestamped outside 08:30–10:30 CT produces a `session_snapshot` with both windows false and a suppression record in the audit log
+  4. Every processed bar has exactly one `session_snapshot` row — no bar produces zero or multiple snapshots
+  5. Acceptance tests A1–A3 pass
+**Plans**: TBD
+
+### Phase 5: ORB Engine
+**Goal**: The ORB strategy is correctly ported from orb_bot.py and produces all expected phases with correct logic — no behavioral change from the proven runtime
+**Depends on**: Phase 4
+**Requirements**: ORB-01, ORB-02, ORB-03, ORB-04, ORB-05, ORB-06
+**Success Criteria** (what must be TRUE):
+  1. A bar sequence spanning the OR window produces `building_or` phase outputs with the correct high/low accumulation
+  2. An OR range outside configured width bounds produces `or_width_invalid` disqualification — not a breakout attempt
+  3. All 10 ORB phases (`outside_trade_window`, `building_or`, `or_not_ready`, `or_width_invalid`, `watch_long_retest`, `watch_short_retest`, `no_breakout`, `retest_timeout`, `long_conditions_met_but_not_fired`, `short_conditions_met_but_not_fired`) are observable in `strategy_decisions` rows across a full session replay
+  4. Every ORB evaluation persists to `strategy_decisions` with strategy name, phase, fired flag, decision payload, and correct foreign keys to `session_snapshot` and `market_bar`
+  5. Acceptance tests B1–B2 pass
+**Plans**: TBD
+
+### Phase 6: CRT Engine + Router
+**Goal**: CRT is correctly ported and the router wires ORB-primary/CRT-secondary parallel evaluation with correct gating — the first-alert timing invariant is explicitly guarded and the off-hours CRT activation bug cannot recur
+**Depends on**: Phase 5
+**Requirements**: CRT-01, CRT-02, CRT-03, CRT-04, CRT-05, CRT-06, ROUTE-01, ROUTE-02, ROUTE-03, ROUTE-04, ROUTE-05, ROUTE-06, AUDIT-03
+**Success Criteria** (what must be TRUE):
+  1. A bar that triggers CRT entry produces a surfaced alert only at `crt_entry_admitted_waiting_progress` — not at any target, progress, or retrospective state
+  2. A bar outside `eligible_trade_window` produces zero CRT evaluation and a logged CRT-blocked suppression record — the off-hours CRT activation path is closed
+  3. A bar during OR window (08:30–08:44 CT) produces ORB evaluation and zero CRT evaluation
+  4. When both ORB and CRT fire on the same bar, ORB surfaces first and CRT second in the `routing_outcomes` record
+  5. Every `routing_outcomes` row has correct foreign keys linking back through `strategy_decisions` to `session_snapshot` to `market_bar`
+  6. Acceptance tests B3, C1–C5 pass
+**Plans**: TBD
+
+### Phase 7: Alerter + Worker + Delivery Lifecycle
+**Goal**: Surfaced alerts are delivered to Telegram with idempotent dedup, exponential-backoff retry, and a complete persisted delivery lifecycle — no duplicate sends across restarts, no lost alerts, CRT always labeled provisional
+**Depends on**: Phase 6
+**Requirements**: ALERT-01, ALERT-02, ALERT-03, ALERT-04, ALERT-05, ALERT-06, AUDIT-04, AUDIT-05
+**Success Criteria** (what must be TRUE):
+  1. A surfaced alert produces a Telegram message containing strategy name, instrument, session_day, direction, entry, stop, target, alert_id, and timestamp
+  2. A CRT alert Telegram message contains a provisional label — it is visually distinguishable from an ORB alert
+  3. Sending the same surfaced alert twice (simulated restart) delivers one Telegram message, not two — DB UNIQUE constraint blocks the second insert
+  4. A Telegram API timeout results in a retry with exponential backoff; after max retries the `alert_events` row is marked `failed`, not left pending
+  5. The worker service detects `failed` delivery attempts and retries them within the configurable retry window
+  6. Acceptance tests D1–D3, E1 pass
+**Plans**: TBD
+
+### Phase 8: Shadow-Run + Acceptance Gate
+**Goal**: The new system runs beside the legacy bot on identical bar inputs, produces a per-bar routing comparison, and the parity verdict is PASS at zero critical divergences — cutover is unblocked
+**Depends on**: Phase 7
+**Requirements**: SHADOW-01, SHADOW-02, SHADOW-03, SHADOW-04
+**Success Criteria** (what must be TRUE):
+  1. `docker-compose -f docker-compose.yml -f docker-compose.shadow.yml up` starts a shadow engine and alerter-shadow alongside the production stack — shadow alerter does not send Telegram messages
+  2. Each processed bar produces a shadow comparison record showing MATCH or DIVERGE for routing outcome and suppression reason — alert count alone is not the comparison metric
+  3. The full A–F acceptance test suite runs as automated pytest tests and all tests pass
+  4. The parity verdict script outputs PASS when zero critical divergences are present across a representative session replay
+**Plans**: TBD
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Infrastructure Scaffold | 0/TBD | Not started | - |
+| 2. Data Layer | 0/TBD | Not started | - |
+| 3. Ingestion Service | 0/TBD | Not started | - |
+| 4. Session Engine | 0/TBD | Not started | - |
+| 5. ORB Engine | 0/TBD | Not started | - |
+| 6. CRT Engine + Router | 0/TBD | Not started | - |
+| 7. Alerter + Worker + Delivery Lifecycle | 0/TBD | Not started | - |
+| 8. Shadow-Run + Acceptance Gate | 0/TBD | Not started | - |
