@@ -1,0 +1,77 @@
+services:
+  postgres:
+    image: postgres:16
+    env_file: .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  migrations:
+    build: ./services/migrations
+    env_file: .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: on-failure
+
+  ingestor:
+    build: ./services/ingestor
+    env_file: .env
+    environment:
+      TZ: America/Chicago
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+    ports:
+      - "8001:8000"
+
+  engine:
+    build: ./services/engine
+    env_file: .env
+    environment:
+      TZ: America/Chicago
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+    ports:
+      - "8002:8000"
+
+  alerter:
+    build: ./services/alerter
+    env_file: .env
+    environment:
+      TZ: America/Chicago
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+    ports:
+      - "8003:8000"
+
+  worker:
+    build: ./services/worker
+    env_file: .env
+    environment:
+      TZ: America/Chicago
+    depends_on:
+      migrations:
+        condition: service_completed_successfully
+    ports:
+      - "8004:8000"
+
+volumes:
+  postgres_data:
