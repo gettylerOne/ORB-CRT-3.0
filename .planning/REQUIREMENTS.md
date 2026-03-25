@@ -78,7 +78,7 @@
 - [x] **SHADOW-01**: Shadow-run mode runs new engine service alongside legacy bot on the same bar inputs — driven by `docker-compose.shadow.yml` override
 - [x] **SHADOW-02**: Per-bar comparison of routing outcomes and suppression reasons (not just alert counts) — logged to shadow comparison table or structured log
 - [x] **SHADOW-03**: Acceptance test suite covers all A–F test cases from `ACCEPTANCE_TEST_CASES.md` as runnable tests (pytest or equivalent)
-- [ ] **SHADOW-04**: Automated cutover parity gate: zero critical divergences in routing outcomes required before cutover is allowed
+- [x] **SHADOW-04**: Automated cutover parity gate: zero critical divergences in routing outcomes required before cutover is allowed
 
 ---
 
@@ -166,7 +166,7 @@
 | SHADOW-01 | Phase 8 | Complete |
 | SHADOW-02 | Phase 8 | Complete |
 | SHADOW-03 | Phase 8 | Complete |
-| SHADOW-04 | Phase 8 | Pending |
+| SHADOW-04 | Phase 8 | Complete |
 
 **Coverage:**
 - v1 requirements: 44 total
