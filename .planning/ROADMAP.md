@@ -19,7 +19,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 5: ORB Engine** - ORB strategy ported from orb_bot.py, all phases correct, persisted (completed 2026-03-24)
 - [x] **Phase 6: CRT Engine + Router** - CRT ported, first-alert invariant guarded, parallel routing wired, persisted (completed 2026-03-24)
 - [x] **Phase 7: Alerter + Worker + Delivery Lifecycle** - Telegram delivery, idempotent dedup, retry, worker, full alert lifecycle (completed 2026-03-24)
-- [x] **Phase 8: Shadow-Run + Acceptance Gate** - Shadow stack, per-bar comparator, parity verdict, A–F acceptance suite (completed 2026-03-24)
+- [x] **Phase 8: Shadow-Run + Acceptance Gate** - Shadow stack, per-bar comparator, parity verdict, A-F acceptance suite (completed 2026-03-24)
+- [ ] **Phase 9: TradingView Webhook Adapter + Live Ingest Wiring** - Port bridge_tradingview.py adapter, wire live credentials, prove adapter behavior
 
 ## Phase Details
 
@@ -65,11 +66,11 @@ Plans:
 **Depends on**: Phase 3
 **Requirements**: SESSION-01, SESSION-02, SESSION-03, SESSION-04, SESSION-05, AUDIT-01, AUDIT-02
 **Success Criteria** (what must be TRUE):
-  1. A bar timestamped 08:30–08:44 CT produces a `session_snapshot` with OR window = true, trade window = false
-  2. A bar timestamped 08:45–10:29 CT produces a `session_snapshot` with OR window = false, trade window = true
-  3. A bar timestamped outside 08:30–10:30 CT produces a `session_snapshot` with both windows false and a suppression record in the audit log
+  1. A bar timestamped 08:30-08:44 CT produces a `session_snapshot` with OR window = true, trade window = false
+  2. A bar timestamped 08:45-10:29 CT produces a `session_snapshot` with OR window = false, trade window = true
+  3. A bar timestamped outside 08:30-10:30 CT produces a `session_snapshot` with both windows false and a suppression record in the audit log
   4. Every processed bar has exactly one `session_snapshot` row — no bar produces zero or multiple snapshots
-  5. Acceptance tests A1–A3 pass
+  5. Acceptance tests A1-A3 pass
 **Plans**: TBD
 
 ### Phase 5: ORB Engine
@@ -81,7 +82,7 @@ Plans:
   2. An OR range outside configured width bounds produces `or_width_invalid` disqualification — not a breakout attempt
   3. All 10 ORB phases (`outside_trade_window`, `building_or`, `or_not_ready`, `or_width_invalid`, `watch_long_retest`, `watch_short_retest`, `no_breakout`, `retest_timeout`, `long_conditions_met_but_not_fired`, `short_conditions_met_but_not_fired`) are observable in `strategy_decisions` rows across a full session replay
   4. Every ORB evaluation persists to `strategy_decisions` with strategy name, phase, fired flag, decision payload, and correct foreign keys to `session_snapshot` and `market_bar`
-  5. Acceptance tests B1–B2 pass
+  5. Acceptance tests B1-B2 pass
 **Plans**: 3 plans
 Plans:
 - [ ] 05-01-PLAN.md - stage the legacy ORB source and define the ORB-only contract before implementation
@@ -95,10 +96,10 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. A bar that triggers CRT entry produces a surfaced alert only at `crt_entry_admitted_waiting_progress` — not at any target, progress, or retrospective state
   2. A bar outside `eligible_trade_window` produces zero CRT evaluation and a logged CRT-blocked suppression record — the off-hours CRT activation path is closed
-  3. A bar during OR window (08:30–08:44 CT) produces ORB evaluation and zero CRT evaluation
+  3. A bar during OR window (08:30-08:44 CT) produces ORB evaluation and zero CRT evaluation
   4. When both ORB and CRT fire on the same bar, ORB surfaces first and CRT second in the `routing_outcomes` record
   5. Every `routing_outcomes` row has correct foreign keys linking back through `strategy_decisions` to `session_snapshot` to `market_bar`
-  6. Acceptance tests B3, C1–C5 pass
+  6. Acceptance tests B3, C1-C5 pass
 **Plans**: TBD
 
 ### Phase 7: Alerter + Worker + Delivery Lifecycle
@@ -111,7 +112,7 @@ Plans:
   3. Sending the same surfaced alert twice (simulated restart) delivers one Telegram message, not two — DB UNIQUE constraint blocks the second insert
   4. A Telegram API timeout results in a retry with exponential backoff; after max retries the `alert_events` row is marked `failed`, not left pending
   5. The worker service detects `failed` delivery attempts and retries them within the configurable retry window
-  6. Acceptance tests D1–D3, E1 pass
+  6. Acceptance tests D1-D3, E1 pass
 **Plans**: TBD
 
 ### Phase 8: Shadow-Run + Acceptance Gate
@@ -121,7 +122,7 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. `docker-compose -f docker-compose.yml -f docker-compose.shadow.yml up` starts a shadow engine and alerter-shadow alongside the production stack — shadow alerter does not send Telegram messages
   2. Each processed bar produces a shadow comparison record showing MATCH or DIVERGE for routing outcome and suppression reason — alert count alone is not the comparison metric
-  3. The full A–F acceptance test suite runs as automated pytest tests and all tests pass
+  3. The full A-F acceptance test suite runs as automated pytest tests and all tests pass
   4. The parity verdict script outputs PASS when zero critical divergences are present across a representative session replay
 **Plans:** 3/3 plans complete
 Plans:
@@ -129,10 +130,26 @@ Plans:
 - [x] 08-02-PLAN.md — A-E acceptance test suite (A1-A3, B1-B3, C1-C5, D1-D3, E1-E3)
 - [x] 08-03-PLAN.md — F1-F5 parity tests, parity verdict CLI, full suite verification
 
+### Phase 9: TradingView Webhook Adapter + Live Ingest Wiring
+**Goal**: The legacy TradingView bridge is ported into the ingestor as `POST /bars/tradingview`, faithfully replicating `normalize_tv_payload()` behavior including symbol validation, instrument derivation, and timestamp fallback — live credentials are wired and adapter behavior is unit-proven
+**Depends on**: Phase 8
+**Requirements**: TV-ADAPT-01, TV-ADAPT-02, TV-ADAPT-03, TV-ADAPT-04, TV-ADAPT-05, TV-ADAPT-06
+**Success Criteria** (what must be TRUE):
+  1. `POST /bars/tradingview` with a valid TradingView webhook JSON returns 200 with `raw_bar_id` and flows through the existing normalize -> persist -> forward pipeline
+  2. Symbol mismatch against `ALLOWED_SYMBOL` returns 400 with structured error — preserving legacy bridge behavior
+  3. Instrument derived by stripping continuous contract suffix (MES1! -> MES) — the schema gap between legacy bridge and new `IncomingBarPayload.instrument` is closed
+  4. Timestamp fallback chain (ts -> time -> current UTC) and `parse_bool()` truthy set match legacy exactly
+  5. Unit tests prove all adapter behaviors: parse_bool, derive_instrument, symbol validation, ts/time fallback, extra field tolerance, duplicate handling
+  6. `.env.example` documents `ALLOWED_SYMBOL` and live credential usage — no real secrets committed
+**Plans:** 2 plans
+Plans:
+- [ ] 09-01-PLAN.md — TradingView schema, config, and POST /bars/tradingview endpoint with full TV-to-internal translation
+- [ ] 09-02-PLAN.md — Unit tests proving adapter behavior + .env.example credential documentation
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -144,3 +161,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 6. CRT Engine + Router | 4/4 | Complete | 2026-03-24 |
 | 7. Alerter + Worker + Delivery Lifecycle | 4/4 | Complete | 2026-03-24 |
 | 8. Shadow-Run + Acceptance Gate | 3/3 | Complete | 2026-03-24 |
+| 9. TradingView Adapter + Live Wiring | 0/2 | Planned | - |

@@ -58,11 +58,11 @@
 
 ### Audit Trail
 
-- [ ] **AUDIT-01**: Every processed bar produces a reconstructable audit record: market_bar → session_snapshot → ORB decision → CRT decision → routing_outcome
+- [ ] **AUDIT-01**: Every processed bar produces a reconstructable audit record: market_bar -> session_snapshot -> ORB decision -> CRT decision -> routing_outcome
 - [ ] **AUDIT-02**: Suppression paths persisted — when no alert surfaces, the reason (off-hours, OR building, trigger not ready, etc.) is logged as a first-class record
 - [ ] **AUDIT-03**: Alert events table stores every surfaced alert: alert_id, strategy, instrument, session_day, direction, entry, stop, target, provisional flag, dedupe_key, qualification_basis, surfaced_at
 - [ ] **AUDIT-04**: Alert delivery attempts table stores each delivery attempt: attempt_number, channel, delivery_status, provider_response, attempted_at
-- [ ] **AUDIT-05**: All foreign key linkages maintained: delivery_attempt → alert_event → routing_outcome → strategy_decision → session_snapshot → market_bar
+- [ ] **AUDIT-05**: All foreign key linkages maintained: delivery_attempt -> alert_event -> routing_outcome -> strategy_decision -> session_snapshot -> market_bar
 
 ### Alerting
 
@@ -77,8 +77,17 @@
 
 - [x] **SHADOW-01**: Shadow-run mode runs new engine service alongside legacy bot on the same bar inputs — driven by `docker-compose.shadow.yml` override
 - [x] **SHADOW-02**: Per-bar comparison of routing outcomes and suppression reasons (not just alert counts) — logged to shadow comparison table or structured log
-- [x] **SHADOW-03**: Acceptance test suite covers all A–F test cases from `ACCEPTANCE_TEST_CASES.md` as runnable tests (pytest or equivalent)
+- [x] **SHADOW-03**: Acceptance test suite covers all A-F test cases from `ACCEPTANCE_TEST_CASES.md` as runnable tests (pytest or equivalent)
 - [x] **SHADOW-04**: Automated cutover parity gate: zero critical divergences in routing outcomes required before cutover is allowed
+
+### TradingView Adapter and Live Wiring
+
+- [ ] **TV-ADAPT-01**: `POST /bars/tradingview` endpoint on ingestor accepts TradingView webhook JSON and translates to `IncomingBarPayload` — faithful port of `bridge_tradingview.py normalize_tv_payload()`
+- [ ] **TV-ADAPT-02**: Symbol validation preserves legacy behavior: if `symbol` field present and `ALLOWED_SYMBOL` configured, mismatch returns HTTP 400 with structured error
+- [ ] **TV-ADAPT-03**: Instrument derived by stripping TradingView continuous contract suffix (`\d+!$`) from symbol string (MES1! -> MES, ES1! -> ES)
+- [ ] **TV-ADAPT-04**: Timestamp fallback chain matches legacy: `ts` field -> `time` field -> current UTC ISO; `major_news` parsed with `parse_bool` matching legacy truthy set (`1`, `true`, `yes`, `y`, `on`)
+- [ ] **TV-ADAPT-05**: Unit tests prove adapter behavior: parse_bool truthy/falsy, derive_instrument, symbol validation, ts/time fallback, extra field tolerance, pipeline reuse
+- [ ] **TV-ADAPT-06**: `.env.example` documents `ALLOWED_SYMBOL`, `TELEGRAM_MODE=live` usage, and all credential placeholders — no real secrets committed
 
 ---
 
@@ -167,22 +176,29 @@
 | SHADOW-02 | Phase 8 | Complete |
 | SHADOW-03 | Phase 8 | Complete |
 | SHADOW-04 | Phase 8 | Complete |
+| TV-ADAPT-01 | Phase 9 | Pending |
+| TV-ADAPT-02 | Phase 9 | Pending |
+| TV-ADAPT-03 | Phase 9 | Pending |
+| TV-ADAPT-04 | Phase 9 | Pending |
+| TV-ADAPT-05 | Phase 9 | Pending |
+| TV-ADAPT-06 | Phase 9 | Pending |
 
 **Coverage:**
-- v1 requirements: 44 total
-- Mapped to phases: 44
-- Unmapped: 0 ✓
+- v1 requirements: 50 total
+- Mapped to phases: 50
+- Unmapped: 0
 
 **Phase distribution:**
-- Phase 1 (Infrastructure Scaffold): INFRA-01, INFRA-03, INFRA-04, INFRA-05 — 4 requirements
-- Phase 2 (Data Layer): INFRA-02 — 1 requirement (schema content is the deliverable)
-- Phase 3 (Ingestion Service): INGEST-01 through INGEST-05 — 5 requirements
-- Phase 4 (Session Engine): SESSION-01 through SESSION-05, AUDIT-01, AUDIT-02 — 7 requirements
-- Phase 5 (ORB Engine): ORB-01 through ORB-06 — 6 requirements
-- Phase 6 (CRT Engine + Router): CRT-01 through CRT-06, ROUTE-01 through ROUTE-06, AUDIT-03 — 13 requirements
-- Phase 7 (Alerter + Worker): ALERT-01 through ALERT-06, AUDIT-04, AUDIT-05 — 8 requirements
-- Phase 8 (Shadow-Run + Acceptance Gate): SHADOW-01 through SHADOW-04 — 4 requirements
+- Phase 1 (Infrastructure Scaffold): INFRA-01, INFRA-03, INFRA-04, INFRA-05 -- 4 requirements
+- Phase 2 (Data Layer): INFRA-02 -- 1 requirement (schema content is the deliverable)
+- Phase 3 (Ingestion Service): INGEST-01 through INGEST-05 -- 5 requirements
+- Phase 4 (Session Engine): SESSION-01 through SESSION-05, AUDIT-01, AUDIT-02 -- 7 requirements
+- Phase 5 (ORB Engine): ORB-01 through ORB-06 -- 6 requirements
+- Phase 6 (CRT Engine + Router): CRT-01 through CRT-06, ROUTE-01 through ROUTE-06, AUDIT-03 -- 13 requirements
+- Phase 7 (Alerter + Worker): ALERT-01 through ALERT-06, AUDIT-04, AUDIT-05 -- 8 requirements
+- Phase 8 (Shadow-Run + Acceptance Gate): SHADOW-01 through SHADOW-04 -- 4 requirements
+- Phase 9 (TradingView Adapter + Live Wiring): TV-ADAPT-01 through TV-ADAPT-06 -- 6 requirements
 
 ---
 *Requirements defined: 2026-03-24*
-*Last updated: 2026-03-24 after roadmap creation*
+*Last updated: 2026-03-24 after Phase 9 planning*
