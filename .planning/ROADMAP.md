@@ -17,7 +17,7 @@
 
 **Requirements:** [LIVEOPS-03, DELIVERYOPS-01, DELIVERYOPS-02, DELIVERYOPS-03]
 
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 
 Plans:
 - [ ] 14-01-PLAN.md -- Operator runbooks (7 procedures: startup, health, delivery verification, retry investigation, forced failure, safe restart, rollback)
@@ -29,7 +29,7 @@ Plans:
 |-------|-----------|----------------|--------|-----------|
 | 1-12 | v1.0 Live Rebuild | 31/31 | Complete | 2026-03-25 |
 | 13. Operational Guardrails and Live Profiles | v1.1 Live Alert Operationalization | 3/3 | Complete | 2026-03-25 |
-| 14. Delivery Trust and Operator Validation | v1.1 Live Alert Operationalization | 0/2 | Planned | - |
+| 14. Delivery Trust and Operator Validation | 1/2 | In Progress|  | - |
 | 15. Shadow Cutover Gate and Outcome Record | v1.1 Live Alert Operationalization | 0/0 | Not started | - |
 
 ## Next Up
