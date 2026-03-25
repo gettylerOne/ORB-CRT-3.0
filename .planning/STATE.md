@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 09-01-PLAN.md (TradingView webhook adapter)
-last_updated: "2026-03-25T04:15:03.294Z"
+stopped_at: Completed 09-02-PLAN.md (TradingView adapter unit tests)
+last_updated: "2026-03-25T04:18:47.578Z"
 last_activity: 2026-03-24 - Phase 8 operator-verified; 43/43 acceptance tests passed; cutover unblocked
 progress:
   total_phases: 9
-  completed_phases: 5
+  completed_phases: 6
   total_plans: 23
-  completed_plans: 17
+  completed_plans: 18
   percent: 100
 ---
 
@@ -78,6 +78,7 @@ Progress: [##########] 100%
 | Phase 08-shadow-run-acceptance-gate P02 | 3 | 2 tasks | 5 files |
 | Phase 08-shadow-run-acceptance-gate P03 | 15 | 1 tasks | 3 files |
 | Phase 09-tradingview-webhook-adapter-and-live-ingest-wiring P01 | 8min | 2 tasks | 3 files |
+| Phase 09-tradingview-webhook-adapter-and-live-ingest-wiring P02 | 2min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -98,6 +99,7 @@ Recent decisions affecting current work:
 - [Phase 09-tradingview-webhook-adapter-and-live-ingest-wiring]: TradingViewWebhookPayload uses extra=ignore so TV variable webhook fields don't cause 422 rejections
 - [Phase 09-tradingview-webhook-adapter-and-live-ingest-wiring]: POST /bars/tradingview returns 200 (not 202) to mirror legacy bridge_tradingview.py behavior
 - [Phase 09-tradingview-webhook-adapter-and-live-ingest-wiring]: allowed_symbol defaults to MES1\! per CONTEXT.md (legacy bridge used /MES via SYMBOL env var)
+- [Phase 09-tradingview-webhook-adapter-and-live-ingest-wiring]: Tests use ingestor_app fixture with ALLOWED_SYMBOL=MES1! env var; major_news string coercion proven via persist_market_bar argument capture
 
 ### Roadmap Evolution
 
@@ -114,6 +116,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-25T04:15:03.290Z
-Stopped at: Completed 09-01-PLAN.md (TradingView webhook adapter)
+Last session: 2026-03-25T04:18:47.573Z
+Stopped at: Completed 09-02-PLAN.md (TradingView adapter unit tests)
 Resume file: None
