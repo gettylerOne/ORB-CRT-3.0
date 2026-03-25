@@ -141,7 +141,7 @@ Plans:
   4. Timestamp fallback chain (ts -> time -> current UTC) and `parse_bool()` truthy set match legacy exactly
   5. Unit tests prove all adapter behaviors: parse_bool, derive_instrument, symbol validation, ts/time fallback, extra field tolerance, duplicate handling
   6. `.env.example` documents `ALLOWED_SYMBOL` and live credential usage — no real secrets committed
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 Plans:
 - [ ] 09-01-PLAN.md — TradingView schema, config, and POST /bars/tradingview endpoint with full TV-to-internal translation
 - [ ] 09-02-PLAN.md — Unit tests proving adapter behavior + .env.example credential documentation
@@ -161,4 +161,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
 | 6. CRT Engine + Router | 4/4 | Complete | 2026-03-24 |
 | 7. Alerter + Worker + Delivery Lifecycle | 4/4 | Complete | 2026-03-24 |
 | 8. Shadow-Run + Acceptance Gate | 3/3 | Complete | 2026-03-24 |
-| 9. TradingView Adapter + Live Wiring | 0/2 | Planned | - |
+| 9. TradingView Adapter + Live Wiring | 1/2 | In Progress|  |

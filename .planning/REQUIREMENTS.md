@@ -82,10 +82,10 @@
 
 ### TradingView Adapter and Live Wiring
 
-- [ ] **TV-ADAPT-01**: `POST /bars/tradingview` endpoint on ingestor accepts TradingView webhook JSON and translates to `IncomingBarPayload` — faithful port of `bridge_tradingview.py normalize_tv_payload()`
-- [ ] **TV-ADAPT-02**: Symbol validation preserves legacy behavior: if `symbol` field present and `ALLOWED_SYMBOL` configured, mismatch returns HTTP 400 with structured error
-- [ ] **TV-ADAPT-03**: Instrument derived by stripping TradingView continuous contract suffix (`\d+!$`) from symbol string (MES1! -> MES, ES1! -> ES)
-- [ ] **TV-ADAPT-04**: Timestamp fallback chain matches legacy: `ts` field -> `time` field -> current UTC ISO; `major_news` parsed with `parse_bool` matching legacy truthy set (`1`, `true`, `yes`, `y`, `on`)
+- [x] **TV-ADAPT-01**: `POST /bars/tradingview` endpoint on ingestor accepts TradingView webhook JSON and translates to `IncomingBarPayload` — faithful port of `bridge_tradingview.py normalize_tv_payload()`
+- [x] **TV-ADAPT-02**: Symbol validation preserves legacy behavior: if `symbol` field present and `ALLOWED_SYMBOL` configured, mismatch returns HTTP 400 with structured error
+- [x] **TV-ADAPT-03**: Instrument derived by stripping TradingView continuous contract suffix (`\d+!$`) from symbol string (MES1! -> MES, ES1! -> ES)
+- [x] **TV-ADAPT-04**: Timestamp fallback chain matches legacy: `ts` field -> `time` field -> current UTC ISO; `major_news` parsed with `parse_bool` matching legacy truthy set (`1`, `true`, `yes`, `y`, `on`)
 - [ ] **TV-ADAPT-05**: Unit tests prove adapter behavior: parse_bool truthy/falsy, derive_instrument, symbol validation, ts/time fallback, extra field tolerance, pipeline reuse
 - [ ] **TV-ADAPT-06**: `.env.example` documents `ALLOWED_SYMBOL`, `TELEGRAM_MODE=live` usage, and all credential placeholders — no real secrets committed
 
@@ -176,10 +176,10 @@
 | SHADOW-02 | Phase 8 | Complete |
 | SHADOW-03 | Phase 8 | Complete |
 | SHADOW-04 | Phase 8 | Complete |
-| TV-ADAPT-01 | Phase 9 | Pending |
-| TV-ADAPT-02 | Phase 9 | Pending |
-| TV-ADAPT-03 | Phase 9 | Pending |
-| TV-ADAPT-04 | Phase 9 | Pending |
+| TV-ADAPT-01 | Phase 9 | Complete |
+| TV-ADAPT-02 | Phase 9 | Complete |
+| TV-ADAPT-03 | Phase 9 | Complete |
+| TV-ADAPT-04 | Phase 9 | Complete |
 | TV-ADAPT-05 | Phase 9 | Pending |
 | TV-ADAPT-06 | Phase 9 | Pending |
 

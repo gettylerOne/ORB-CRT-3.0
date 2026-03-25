@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: complete
-stopped_at: "Completed 08-03-PLAN.md Task 2 (human-verify); Phase 8 complete; all 8 phases done"
-last_updated: "2026-03-24T00:00:00.000Z"
-last_activity: 2026-03-24 - Phase 8 acceptance gate operator-verified; 43/43 tests passed; milestone complete
+status: completed
+stopped_at: Completed 09-01-PLAN.md (TradingView webhook adapter)
+last_updated: "2026-03-25T04:15:03.294Z"
+last_activity: 2026-03-24 - Phase 8 operator-verified; 43/43 acceptance tests passed; cutover unblocked
 progress:
-  total_phases: 8
-  completed_phases: 8
-  total_plans: 21
-  completed_plans: 21
+  total_phases: 9
+  completed_phases: 5
+  total_plans: 23
+  completed_plans: 17
   percent: 100
 ---
 
@@ -77,6 +77,7 @@ Progress: [##########] 100%
 | Phase 08-shadow-run-acceptance-gate P01 | 15min | 2 tasks | 7 files |
 | Phase 08-shadow-run-acceptance-gate P02 | 3 | 2 tasks | 5 files |
 | Phase 08-shadow-run-acceptance-gate P03 | 15 | 1 tasks | 3 files |
+| Phase 09-tradingview-webhook-adapter-and-live-ingest-wiring P01 | 8min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -94,6 +95,9 @@ Recent decisions affecting current work:
 - [Phase 08-shadow-run-acceptance-gate]: compare_bar_results() is pure (no DB/HTTP) with 7 CRITICAL_COMPARISON_FIELDS covering routing-determinant outputs; non-critical fields tracked informally
 - [Phase 08-shadow-run-acceptance-gate]: OrbDecision/CrtDecision fixtures require created_at field (extra=forbid enforced); E1-E3 persistence contracts proven via SQLAlchemy ORM metadata without DB connection
 - [Phase 08-shadow-run-acceptance-gate]: evaluate_verdict() is pure (no DB) so it can be unit tested without infrastructure; CLI exits 0/1 for CI/CD gate integration; min_bars=10 guard refuses PASS on empty shadow_comparisons
+- [Phase 09-tradingview-webhook-adapter-and-live-ingest-wiring]: TradingViewWebhookPayload uses extra=ignore so TV variable webhook fields don't cause 422 rejections
+- [Phase 09-tradingview-webhook-adapter-and-live-ingest-wiring]: POST /bars/tradingview returns 200 (not 202) to mirror legacy bridge_tradingview.py behavior
+- [Phase 09-tradingview-webhook-adapter-and-live-ingest-wiring]: allowed_symbol defaults to MES1\! per CONTEXT.md (legacy bridge used /MES via SYMBOL env var)
 
 ### Roadmap Evolution
 
@@ -110,6 +114,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-24T00:00:00.000Z
-Stopped at: Completed 08-03-PLAN.md Task 2 (human-verify); Phase 8 complete; all 8 phases done
+Last session: 2026-03-25T04:15:03.290Z
+Stopped at: Completed 09-01-PLAN.md (TradingView webhook adapter)
 Resume file: None
