@@ -95,6 +95,10 @@ Recent decisions affecting current work:
 - [Phase 08-shadow-run-acceptance-gate]: OrbDecision/CrtDecision fixtures require created_at field (extra=forbid enforced); E1-E3 persistence contracts proven via SQLAlchemy ORM metadata without DB connection
 - [Phase 08-shadow-run-acceptance-gate]: evaluate_verdict() is pure (no DB) so it can be unit tested without infrastructure; CLI exits 0/1 for CI/CD gate integration; min_bars=10 guard refuses PASS on empty shadow_comparisons
 
+### Roadmap Evolution
+
+- Phase 9 added: TradingView webhook adapter and live ingest wiring
+
 ### Pending Todos
 
 None yet.
