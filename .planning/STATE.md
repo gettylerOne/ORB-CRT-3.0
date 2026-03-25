@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 08-01-PLAN.md
-last_updated: "2026-03-25T01:00:35.881Z"
+stopped_at: Completed 08-02-PLAN.md
+last_updated: "2026-03-25T01:05:49.151Z"
 last_activity: 2026-03-24 - Phase 7 alerter + worker + delivery lifecycle executed and verified
 progress:
   total_phases: 8
   completed_phases: 4
   total_plans: 21
-  completed_plans: 14
+  completed_plans: 15
   percent: 88
 ---
 
@@ -75,6 +75,7 @@ Progress: [########--] 88%
 | Phase 07-alerter-worker-delivery-lifecycle P03 | - | engine forwarding + worker retry lifecycle | 9 files |
 | Phase 07-alerter-worker-delivery-lifecycle P04 | - | delivery lifecycle smoke proof + regression smoke rerun | 1 file |
 | Phase 08-shadow-run-acceptance-gate P01 | 15min | 2 tasks | 7 files |
+| Phase 08-shadow-run-acceptance-gate P02 | 3 | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -90,6 +91,7 @@ Recent decisions affecting current work:
 - [Phase 07-alerter-worker-delivery-lifecycle]: `alert_events.market_bar_id` is required so delivery attempts can be traced back to the originating bar without inference
 - [Phase 08-shadow-run-acceptance-gate]: Shadow services use Docker Compose override reusing production images with ENV_PROFILE=shadow and TELEGRAM_MODE=stub; TELEGRAM_BOT_TOKEN forced empty to prevent accidental delivery
 - [Phase 08-shadow-run-acceptance-gate]: compare_bar_results() is pure (no DB/HTTP) with 7 CRITICAL_COMPARISON_FIELDS covering routing-determinant outputs; non-critical fields tracked informally
+- [Phase 08-shadow-run-acceptance-gate]: OrbDecision/CrtDecision fixtures require created_at field (extra=forbid enforced); E1-E3 persistence contracts proven via SQLAlchemy ORM metadata without DB connection
 
 ### Pending Todos
 
@@ -102,6 +104,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-25T01:00:35.876Z
-Stopped at: Completed 08-01-PLAN.md
+Last session: 2026-03-25T01:05:49.147Z
+Stopped at: Completed 08-02-PLAN.md
 Resume file: None

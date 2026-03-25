@@ -123,7 +123,7 @@ Plans:
   2. Each processed bar produces a shadow comparison record showing MATCH or DIVERGE for routing outcome and suppression reason — alert count alone is not the comparison metric
   3. The full A–F acceptance test suite runs as automated pytest tests and all tests pass
   4. The parity verdict script outputs PASS when zero critical divergences are present across a representative session replay
-**Plans:** 1/3 plans executed
+**Plans:** 2/3 plans executed
 Plans:
 - [ ] 08-01-PLAN.md — Shadow infrastructure: docker-compose.shadow.yml, ShadowComparison model + migration, comparator module, replay script
 - [ ] 08-02-PLAN.md — A-E acceptance test suite (A1-A3, B1-B3, C1-C5, D1-D3, E1-E3)
@@ -143,4 +143,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 5. ORB Engine | 0/TBD | Not started | - |
 | 6. CRT Engine + Router | 0/TBD | Not started | - |
 | 7. Alerter + Worker + Delivery Lifecycle | 0/TBD | Not started | - |
-| 8. Shadow-Run + Acceptance Gate | 1/3 | In Progress|  |
+| 8. Shadow-Run + Acceptance Gate | 2/3 | In Progress|  |
