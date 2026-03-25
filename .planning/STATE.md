@@ -1,17 +1,15 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.1
-milestone_name: live-alert-operationalization
-status: in_progress
-stopped_at: Completed Phase 14 Plan 02 — delivery verification script (verify_delivery.py)
-last_updated: "2026-03-25T20:45:00Z"
-last_activity: 2026-03-25 - Phase 14 Plan 02 executed; DELIVERYOPS-01, DELIVERYOPS-02, DELIVERYOPS-03, LIVEOPS-03 satisfied
+milestone: v1.0
+milestone_name: milestone
+status: completed
+stopped_at: Completed 14-02-PLAN.md — verify_delivery.py CLI + unit tests, DELIVERYOPS-01/02/03 and LIVEOPS-03 verified
+last_updated: "2026-03-25T20:48:14.966Z"
 progress:
-  total_phases: 15
-  completed_phases: 13
-  total_plans: 36
-  completed_plans: 36
-  percent: 98
+  total_phases: 1
+  completed_phases: 1
+  total_plans: 2
+  completed_plans: 2
 ---
 
 # Project State
@@ -42,8 +40,14 @@ Next step: `/gsd:execute-phase 14` (plan 03) or `/gsd:execute-phase 15`
 - Phase 13 owns LIVEOPS-01 and LIVEOPS-02; Phase 14 owns delivery trust and Phase 15 owns shadow cutover validation
 - Broad local persistence-path unit tests still have 4 pre-existing DB-coupled failures noted during Phase 11; they did not block milestone closure
 
-## Decisions (Phase 14 Plan 02)
+## Decisions (Phase 14)
 
+### Plan 01 (operator runbooks)
+- Runbooks placed in docs/runbooks/ for operator accessibility separate from .planning/ artifacts
+- verify_delivery.py is the primary verification path; psql queries are documented fallback only
+- Runbook 05 Step 10 includes mandatory TELEGRAM_FORCE_RETRY_INSTRUMENT_SUBSTRING reset to prevent live sessions being affected
+
+### Plan 02 (verify_delivery.py)
 - evaluate_verdict() is a pure function (no DB calls) enabling full unit test coverage without Docker
 - Verdict paths: TRUSTED SUCCESS, AMBIGUOUS (retry_pending_within_window, content_mismatch), FAIL (no_alert_found, no_delivery_attempts, duplicate_delivery, retry_window_expired, all_attempts_failed_terminal, duplicate_alert_events)
 - Evidence files use timestamped filenames (YYYYMMDD-HHMMSS-verify-<instrument>.md) under docs/runbooks/evidence/
@@ -51,6 +55,6 @@ Next step: `/gsd:execute-phase 14` (plan 03) or `/gsd:execute-phase 15`
 
 ## Session Continuity
 
-Last session: 2026-03-25T20:45:00Z
-Stopped at: Completed 14-02-PLAN.md — verify_delivery.py CLI + unit tests, DELIVERYOPS-01/02/03 and LIVEOPS-03 verified
+Last session: 2026-03-25T20:47:16Z
+Stopped at: Completed 14-01-PLAN.md — 7 operator runbooks in docs/runbooks/ covering startup, health, delivery verification, retry investigation, forced-failure check, safe restart, and rollback; LIVEOPS-03 satisfied
 Resume file: None

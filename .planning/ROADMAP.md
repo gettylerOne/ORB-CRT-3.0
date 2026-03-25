@@ -8,7 +8,7 @@
 ## Phases
 
 - [x] **Phase 13: Operational Guardrails and Live Profiles** - Lock live-safe config, preserve governance invariants, and define the operational guardrails for trusted live use
-- [ ] **Phase 14: Delivery Trust and Operator Validation** - Turn delivery correctness, retry recovery, and evidence capture into repeatable operator-facing validation
+- [x] **Phase 14: Delivery Trust and Operator Validation** - Turn delivery correctness, retry recovery, and evidence capture into repeatable operator-facing validation (completed 2026-03-25)
 - [ ] **Phase 15: Shadow Cutover Gate and Outcome Record** - Re-run representative shadow validation against the operational stack and produce an explicit pass/hold/rollback decision record
 
 ### Phase 14: Delivery Trust and Operator Validation
@@ -17,7 +17,7 @@
 
 **Requirements:** [LIVEOPS-03, DELIVERYOPS-01, DELIVERYOPS-02, DELIVERYOPS-03]
 
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 - [ ] 14-01-PLAN.md -- Operator runbooks (7 procedures: startup, health, delivery verification, retry investigation, forced failure, safe restart, rollback)
@@ -29,7 +29,7 @@ Plans:
 |-------|-----------|----------------|--------|-----------|
 | 1-12 | v1.0 Live Rebuild | 31/31 | Complete | 2026-03-25 |
 | 13. Operational Guardrails and Live Profiles | v1.1 Live Alert Operationalization | 3/3 | Complete | 2026-03-25 |
-| 14. Delivery Trust and Operator Validation | 1/2 | In Progress|  | - |
+| 14. Delivery Trust and Operator Validation | 2/2 | Complete   | 2026-03-25 | - |
 | 15. Shadow Cutover Gate and Outcome Record | v1.1 Live Alert Operationalization | 0/0 | Not started | - |
 
 ## Next Up

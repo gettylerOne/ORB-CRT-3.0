@@ -51,10 +51,10 @@
 |-------------|-------|--------|
 | LIVEOPS-01 | Phase 13 | Planned |
 | LIVEOPS-02 | Phase 13 | Planned |
-| LIVEOPS-03 | Phase 14 | Planned |
-| DELIVERYOPS-01 | Phase 14 | Planned |
-| DELIVERYOPS-02 | Phase 14 | Planned |
-| DELIVERYOPS-03 | Phase 14 | Planned |
+| LIVEOPS-03 | Phase 14 | Complete |
+| DELIVERYOPS-01 | Phase 14 | Complete |
+| DELIVERYOPS-02 | Phase 14 | Complete |
+| DELIVERYOPS-03 | Phase 14 | Complete |
 | CUTOVER-01 | Phase 15 | Planned |
 | CUTOVER-02 | Phase 15 | Planned |
 | CUTOVER-03 | Phase 15 | Planned |
