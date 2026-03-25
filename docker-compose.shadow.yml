@@ -1,0 +1,37 @@
+services:
+  shadow-engine:
+    build:
+      context: .
+      dockerfile: services/engine/Dockerfile
+    env_file: .env
+    environment:
+      TZ: America/Chicago
+      ENV_PROFILE: shadow
+      SERVICE_NAME: shadow-engine
+      ALERTER_BASE_URL: http://shadow-alerter:8000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+    ports:
+      - "8012:8000"
+
+  shadow-alerter:
+    build:
+      context: .
+      dockerfile: services/alerter/Dockerfile
+    env_file: .env
+    environment:
+      TZ: America/Chicago
+      ENV_PROFILE: shadow
+      SERVICE_NAME: shadow-alerter
+      TELEGRAM_MODE: stub
+      TELEGRAM_BOT_TOKEN: ""
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+    ports:
+      - "8013:8000"
