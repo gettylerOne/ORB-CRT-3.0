@@ -12,14 +12,14 @@ A governed behavioral rebuild of a live trading alert system, ported from a sing
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Infrastructure Scaffold** - Docker Compose stack, service skeletons, healthchecks, timezone, env separation
-- [ ] **Phase 2: Data Layer** - Complete PostgreSQL schema and Alembic migrations from day one
-- [ ] **Phase 3: Ingestion Service** - TradingView webhook intake, bar validation, normalization, persistence
-- [ ] **Phase 4: Session Engine** - Chicago session clock ported, session governance wired, audit trail foundation
-- [ ] **Phase 5: ORB Engine** - ORB strategy ported from orb_bot.py, all phases correct, persisted
-- [ ] **Phase 6: CRT Engine + Router** - CRT ported, first-alert invariant guarded, parallel routing wired, persisted
-- [ ] **Phase 7: Alerter + Worker + Delivery Lifecycle** - Telegram delivery, idempotent dedup, retry, worker, full alert lifecycle
-- [x] **Phase 8: Shadow-Run + Acceptance Gate** - Shadow stack, per-bar comparator, parity verdict, A–F acceptance suite (completed 2026-03-25)
+- [x] **Phase 1: Infrastructure Scaffold** - Docker Compose stack, service skeletons, healthchecks, timezone, env separation (completed 2026-03-24)
+- [x] **Phase 2: Data Layer** - Complete PostgreSQL schema and Alembic migrations from day one (completed 2026-03-24)
+- [x] **Phase 3: Ingestion Service** - TradingView webhook intake, bar validation, normalization, persistence (completed 2026-03-24)
+- [x] **Phase 4: Session Engine** - Chicago session clock ported, session governance wired, audit trail foundation (completed 2026-03-24)
+- [x] **Phase 5: ORB Engine** - ORB strategy ported from orb_bot.py, all phases correct, persisted (completed 2026-03-24)
+- [x] **Phase 6: CRT Engine + Router** - CRT ported, first-alert invariant guarded, parallel routing wired, persisted (completed 2026-03-24)
+- [x] **Phase 7: Alerter + Worker + Delivery Lifecycle** - Telegram delivery, idempotent dedup, retry, worker, full alert lifecycle (completed 2026-03-24)
+- [x] **Phase 8: Shadow-Run + Acceptance Gate** - Shadow stack, per-bar comparator, parity verdict, A–F acceptance suite (completed 2026-03-24)
 
 ## Phase Details
 
@@ -125,9 +125,9 @@ Plans:
   4. The parity verdict script outputs PASS when zero critical divergences are present across a representative session replay
 **Plans:** 3/3 plans complete
 Plans:
-- [ ] 08-01-PLAN.md — Shadow infrastructure: docker-compose.shadow.yml, ShadowComparison model + migration, comparator module, replay script
-- [ ] 08-02-PLAN.md — A-E acceptance test suite (A1-A3, B1-B3, C1-C5, D1-D3, E1-E3)
-- [ ] 08-03-PLAN.md — F1-F5 parity tests, parity verdict CLI, full suite verification
+- [x] 08-01-PLAN.md — Shadow infrastructure: docker-compose.shadow.yml, ShadowComparison model + migration, comparator module, replay script
+- [x] 08-02-PLAN.md — A-E acceptance test suite (A1-A3, B1-B3, C1-C5, D1-D3, E1-E3)
+- [x] 08-03-PLAN.md — F1-F5 parity tests, parity verdict CLI, full suite verification
 
 ## Progress
 
@@ -136,11 +136,11 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Infrastructure Scaffold | 1/2 | In Progress|  |
-| 2. Data Layer | 0/TBD | Not started | - |
-| 3. Ingestion Service | 0/TBD | Not started | - |
-| 4. Session Engine | 0/TBD | Not started | - |
-| 5. ORB Engine | 0/TBD | Not started | - |
-| 6. CRT Engine + Router | 0/TBD | Not started | - |
-| 7. Alerter + Worker + Delivery Lifecycle | 0/TBD | Not started | - |
-| 8. Shadow-Run + Acceptance Gate | 3/3 | Complete   | 2026-03-25 |
+| 1. Infrastructure Scaffold | 2/2 | Complete | 2026-03-24 |
+| 2. Data Layer | 1/1 | Complete | 2026-03-24 |
+| 3. Ingestion Service | 2/2 | Complete | 2026-03-24 |
+| 4. Session Engine | 2/2 | Complete | 2026-03-24 |
+| 5. ORB Engine | 3/3 | Complete | 2026-03-24 |
+| 6. CRT Engine + Router | 4/4 | Complete | 2026-03-24 |
+| 7. Alerter + Worker + Delivery Lifecycle | 4/4 | Complete | 2026-03-24 |
+| 8. Shadow-Run + Acceptance Gate | 3/3 | Complete | 2026-03-24 |
