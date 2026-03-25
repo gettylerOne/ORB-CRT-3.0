@@ -16,6 +16,7 @@ import argparse
 import asyncio
 import json
 import sys
+from datetime import date
 from typing import Any
 
 
@@ -90,6 +91,8 @@ async def _query_comparisons(db_url: str, run_id: str | None, session_day: str |
         )
         sys.exit(2)
 
+    session_day_filter = date.fromisoformat(session_day) if session_day is not None else None
+
     conn = await asyncpg.connect(db_url)
     try:
         if run_id is None:
@@ -101,7 +104,7 @@ async def _query_comparisons(db_url: str, run_id: str | None, session_day: str |
                 return []
             run_id = row["run_id"]
 
-        if session_day is not None:
+        if session_day_filter is not None:
             rows = await conn.fetch(
                 """
                 SELECT verdict, has_critical_divergence, comparison_json
@@ -110,7 +113,7 @@ async def _query_comparisons(db_url: str, run_id: str | None, session_day: str |
                 ORDER BY created_at
                 """,
                 run_id,
-                session_day,
+                session_day_filter,
             )
         else:
             rows = await conn.fetch(

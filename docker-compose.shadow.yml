@@ -8,6 +8,7 @@ services:
       TZ: America/Chicago
       ENV_PROFILE: shadow
       SERVICE_NAME: shadow-engine
+      DATABASE_URL: postgresql+asyncpg://orb:orbcrt_local_dev_2026@postgres:5432/orb_crt_shadow
       ALERTER_BASE_URL: http://shadow-alerter:8000
     depends_on:
       postgres:
@@ -26,6 +27,7 @@ services:
       TZ: America/Chicago
       ENV_PROFILE: shadow
       SERVICE_NAME: shadow-alerter
+      DATABASE_URL: postgresql+asyncpg://orb:orbcrt_local_dev_2026@postgres:5432/orb_crt_shadow
       TELEGRAM_MODE: stub
       TELEGRAM_BOT_TOKEN: ""
     depends_on:

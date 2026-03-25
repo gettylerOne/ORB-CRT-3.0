@@ -1,4 +1,5 @@
 from datetime import datetime
+from pathlib import Path
 import subprocess
 import uuid
 from zoneinfo import ZoneInfo
@@ -9,6 +10,18 @@ import pytest
 
 CHICAGO = ZoneInfo("America/Chicago")
 UTC = ZoneInfo("UTC")
+ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
+
+
+def _env_value(name: str, default: str) -> str:
+    if ENV_FILE.exists():
+        for line in ENV_FILE.read_text().splitlines():
+            if not line or line.lstrip().startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            if key.strip() == name:
+                return value.strip()
+    return default
 
 
 def _utc_iso(year: int, month: int, day: int, hour: int, minute: int) -> str:
@@ -21,6 +34,8 @@ def _utc_iso(year: int, month: int, day: int, hour: int, minute: int) -> str:
 
 
 def _psql(sql: str) -> list[str]:
+    postgres_user = _env_value("POSTGRES_USER", "postgres")
+    postgres_db = _env_value("POSTGRES_DB", "postgres")
     result = subprocess.run(
         [
             "docker",
@@ -30,9 +45,9 @@ def _psql(sql: str) -> list[str]:
             "postgres",
             "psql",
             "-U",
-            "orbcrt",
+            postgres_user,
             "-d",
-            "orbcrt_db",
+            postgres_db,
             "-t",
             "-A",
             "-F",
@@ -53,14 +68,30 @@ def _count_market_bars_by_ts(ts: str) -> int:
     return int(rows[0]) if rows else 0
 
 
+def _require_force_retry_substring(instrument: str) -> None:
+    configured = _env_value("TELEGRAM_FORCE_RETRY_INSTRUMENT_SUBSTRING", "")
+    assert configured, (
+        "Worker retry live-proof requires TELEGRAM_FORCE_RETRY_INSTRUMENT_SUBSTRING to be set in .env "
+        f"for instrument {instrument}."
+    )
+    assert configured in instrument, (
+        "Worker retry live-proof instrument does not match TELEGRAM_FORCE_RETRY_INSTRUMENT_SUBSTRING: "
+        f"configured={configured!r}, instrument={instrument!r}"
+    )
+
+
 @pytest.mark.smoke
 def test_liveproof_duplicate_tradingview_resend_rejected():
     """Prove that a duplicate TradingView webhook resend is rejected with 409
     and exactly one market_bars row is persisted for the given timestamp."""
     # Use a unique timestamp so this test run is isolated from all others
-    unique_hex = uuid.uuid4().hex[:8]
+    unique_hex = uuid.uuid4().hex[:12]
     # Pick a timestamp unlikely to collide with other test runs
-    unique_ts = f"2026-03-25T{(int(unique_hex[:2], 16) % 12) + 8:02d}:{int(unique_hex[2:4], 16) % 60:02d}:00Z"
+    unique_ts = (
+        f"2026-03-25T{(int(unique_hex[:2], 16) % 12) + 8:02d}:"
+        f"{int(unique_hex[2:4], 16) % 60:02d}:"
+        f"{int(unique_hex[4:6], 16) % 60:02d}Z"
+    )
 
     tv_payload = {
         "symbol": "MES1!",
@@ -95,12 +126,13 @@ def test_liveproof_worker_retry_after_forced_failure():
     """Prove that a worker retry picks up a retry_pending delivery attempt
     and retries it to delivered status.
 
-    'RETRY' in the instrument name triggers the Telegram stub transient failure
-    on attempt 1, resulting in retry_pending. After time-shifting the attempt
-    backward to satisfy the backoff window, the worker /run-once endpoint
-    retries it and produces a delivered attempt_number=2 row.
+    The live stack must set TELEGRAM_FORCE_RETRY_INSTRUMENT_SUBSTRING so a
+    matching instrument forces attempt 1 into retry_pending. After time-shifting
+    the attempt backward to satisfy the backoff window, the worker /run-once
+    endpoint retries it and produces a delivered attempt_number=2 row.
     """
     instrument = f"MES-RETRY-{uuid.uuid4().hex[:8]}"
+    _require_force_retry_substring(instrument)
 
     # Build a CRT-triggering bar sequence for this instrument
     sequence = [

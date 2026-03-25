@@ -1,4 +1,5 @@
 from datetime import datetime
+from pathlib import Path
 import subprocess
 import uuid
 from zoneinfo import ZoneInfo
@@ -9,6 +10,18 @@ import pytest
 
 CHICAGO = ZoneInfo("America/Chicago")
 UTC = ZoneInfo("UTC")
+ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
+
+
+def _env_value(name: str, default: str) -> str:
+    if ENV_FILE.exists():
+        for line in ENV_FILE.read_text().splitlines():
+            if not line or line.lstrip().startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            if key.strip() == name:
+                return value.strip()
+    return default
 
 
 def _utc_iso(year: int, month: int, day: int, hour: int, minute: int) -> str:
@@ -21,6 +34,8 @@ def _utc_iso(year: int, month: int, day: int, hour: int, minute: int) -> str:
 
 
 def _psql(sql: str) -> list[str]:
+    postgres_user = _env_value("POSTGRES_USER", "postgres")
+    postgres_db = _env_value("POSTGRES_DB", "postgres")
     result = subprocess.run(
         [
             "docker",
@@ -30,9 +45,9 @@ def _psql(sql: str) -> list[str]:
             "postgres",
             "psql",
             "-U",
-            "orbcrt",
+            postgres_user,
             "-d",
-            "orbcrt_db",
+            postgres_db,
             "-t",
             "-A",
             "-F",

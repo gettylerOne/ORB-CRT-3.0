@@ -1,0 +1,23 @@
+[project]
+name = "orb-crt"
+version = "0.1.0"
+description = "ORB-CRT Live Alert Bot 3.0"
+requires-python = ">=3.12"
+
+[project.optional-dependencies]
+test = [
+    "fastapi",
+    "pytest",
+    "httpx",
+    "pytest-asyncio",
+    "pydantic-settings",
+    "sqlalchemy",
+    "asyncpg",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "smoke: marks tests that require running Docker stack (deselect with '-m not smoke')",
+]
+asyncio_mode = "auto"

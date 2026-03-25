@@ -123,3 +123,14 @@ None - no external service configuration required.
 ---
 *Phase: 08-shadow-run-acceptance-gate*
 *Completed: 2026-03-24*
+
+## Self-Check: PASSED
+
+- FOUND: tests/unit/test_acceptance_a_session.py
+- FOUND: tests/unit/test_acceptance_b_orb.py
+- FOUND: tests/unit/test_acceptance_c_crt.py
+- FOUND: tests/unit/test_acceptance_d_payload.py
+- FOUND: tests/unit/test_acceptance_e_persistence.py
+- FOUND: .planning/phases/08-shadow-run-acceptance-gate/08-02-SUMMARY.md
+- COMMIT 154e094: feat(08-02): acceptance tests A1-A3 and B1-B3 -- verified
+- COMMIT b09a1ec: feat(08-02): acceptance tests C1-C5, D1-D3, E1-E3 -- verified

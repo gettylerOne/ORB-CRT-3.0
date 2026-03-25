@@ -16,7 +16,9 @@ services:
       - postgres_data:/var/lib/postgresql/data
 
   migrations:
-    build: ./services/migrations
+    build:
+      context: .
+      dockerfile: services/migrations/Dockerfile
     env_file: .env
     depends_on:
       postgres:
@@ -24,7 +26,9 @@ services:
     restart: on-failure
 
   ingestor:
-    build: ./services/ingestor
+    build:
+      context: .
+      dockerfile: services/ingestor/Dockerfile
     env_file: .env
     environment:
       TZ: America/Chicago
@@ -37,7 +41,9 @@ services:
       - "8001:8000"
 
   engine:
-    build: ./services/engine
+    build:
+      context: .
+      dockerfile: services/engine/Dockerfile
     env_file: .env
     environment:
       TZ: America/Chicago
@@ -50,7 +56,9 @@ services:
       - "8002:8000"
 
   alerter:
-    build: ./services/alerter
+    build:
+      context: .
+      dockerfile: services/alerter/Dockerfile
     env_file: .env
     environment:
       TZ: America/Chicago
@@ -63,11 +71,15 @@ services:
       - "8003:8000"
 
   worker:
-    build: ./services/worker
+    build:
+      context: .
+      dockerfile: services/worker/Dockerfile
     env_file: .env
     environment:
       TZ: America/Chicago
     depends_on:
+      postgres:
+        condition: service_healthy
       migrations:
         condition: service_completed_successfully
     ports:
