@@ -29,7 +29,7 @@ Plans:
 |-------|-----------|----------------|--------|-----------|
 | 1-12 | v1.0 Live Rebuild | 31/31 | Complete | 2026-03-25 |
 | 13. Operational Guardrails and Live Profiles | v1.1 Live Alert Operationalization | 3/3 | Complete | 2026-03-25 |
-| 14. Delivery Trust and Operator Validation | 2/2 | Complete   | 2026-03-25 | - |
+| 14. Delivery Trust and Operator Validation | 2/2 | Complete    | 2026-03-25 | - |
 | 15. Shadow Cutover Gate and Outcome Record | v1.1 Live Alert Operationalization | 0/0 | Not started | - |
 
 ## Next Up
