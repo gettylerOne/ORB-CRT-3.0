@@ -149,7 +149,7 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -162,3 +162,19 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
 | 7. Alerter + Worker + Delivery Lifecycle | 4/4 | Complete | 2026-03-24 |
 | 8. Shadow-Run + Acceptance Gate | 3/3 | Complete | 2026-03-24 |
 | 9. TradingView Adapter + Live Wiring | 2/2 | Complete   | 2026-03-25 |
+| 10. Live-Proof Operational Gaps | 0/2 | Planned | - |
+
+### Phase 10: Live-proof operational gaps: duplicate resend rejection, CRT-P8b alert path, and worker retry on forced failure
+
+**Goal:** Three operational gaps are proven under live-stack conditions: (1) duplicate TradingView webhook resend is rejected with 409, (2) CRT-P8b alert fires at crt_entry_admitted_waiting_progress with provisional label, (3) worker retry picks up forced-failed delivery and retries successfully
+**Requirements**: LIVEPROOF-01, LIVEPROOF-02, LIVEPROOF-03
+**Depends on:** Phase 9
+**Success Criteria** (what must be TRUE):
+  1. Sending the same TradingView webhook payload twice returns 200 then 409, with exactly one market_bars row
+  2. A CRT bar sequence produces a CRT-P8b alert at crt_entry_admitted_waiting_progress with provisional=true, delivered with provisional label in Telegram message
+  3. A forced-failed delivery (RETRY instrument) produces retry_pending, and after worker /run-once the attempt is retried to delivered status
+**Plans:** 2 plans
+
+Plans:
+- [ ] 10-01-PLAN.md — Duplicate TV resend rejection proof + worker retry after forced failure proof
+- [ ] 10-02-PLAN.md — CRT-P8b live alert path proof
